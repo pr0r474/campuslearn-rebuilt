@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171722"><link rel="manifest" href="manifest.webmanifest">
+<title>CampusLearn Rebuilt</title>
+<style>
+:root{--bg:#f5f5fa;--ink:#202033;--muted:#707087;--purple:#6257f5;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,Arial;background:var(--bg);color:var(--ink)}
+header{background:#171722;color:white;padding:22px max(18px,calc((100% - 850px)/2))}
+header strong{font-size:20px}header p{margin:5px 0 0;color:#c7c5d9;font-size:13px}
+main{max-width:850px;margin:22px auto;padding:0 16px}.card{background:var(--card);padding:20px;border-radius:16px;margin:14px 0;box-shadow:0 2px 12px #1717220b}
+h2{font-size:18px;margin:0 0 12px}label{font-weight:600;font-size:14px;display:block;margin:12px 0 6px}
+input,textarea{width:100%;padding:12px;border:1px solid #d9d9e5;border-radius:10px;font:inherit;background:white}
+textarea{min-height:140px;resize:vertical}button{border:0;background:var(--purple);color:white;padding:12px 16px;border-radius:10px;font-weight:650;font-size:15px;margin-top:12px}
+button.secondary{background:#eeedff;color:#4339cf;margin-left:6px}.muted{color:var(--muted);font-size:13px}.topic{padding:12px;border:1px solid #e7e6f0;border-radius:10px;margin:8px 0}.topic small{color:var(--muted)}.hidden{display:none}
+</style></head>
+<body>
+<header><strong>🎓 CampusLearn</strong><p>Your personal learning space</p></header>
+<main>
+<section class="card"><h2>Create a course</h2>
+<p class="muted">Start with pasted lecture text. PDF upload and AI-powered course generation will be added in the next development stage.</p>
+<label for="courseName">Course name</label><input id="courseName" placeholder="e.g. ME 226">
+<label for="sourceText">Lecture notes or course material</label><textarea id="sourceText" placeholder="Paste your lecture notes here..."></textarea>
+<button id="generate">Generate course outline</button>
+</section>
+<section class="card hidden" id="results"><h2 id="resultTitle">Your course outline</h2><div id="topics"></div><button id="save">Save course on this device</button><button class="secondary" id="clear">Start over</button></section>
+<section class="card"><h2>Saved courses</h2><div id="saved"><p class="muted">No courses saved yet.</p></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function makeTopics(text){
+ const lines=text.split(/\n|[.!?]\s+/).map(s=>s.trim()).filter(s=>s.length>25);
+ const unique=[...new Set(lines)].slice(0,12);
+ if(unique.length<2){return ["Introduction and key concepts","Important definitions and principles","Applications and worked examples","Practice and revision"].map((x,i)=>({title:x,detail:"Study this section using your lecture material."}));}
+ return unique.map((x,i)=>({title:`Topic ${i+1}: ${x.slice(0,85)}${x.length>85?"…":""}`,detail:x}));
+}
+let current=null;
+$("generate").onclick=()=>{
+ const name=$("courseName").value.trim(), text=$("sourceText").value.trim();
+ if(!name||!text){alert("Enter a course name and paste some lecture material first.");return;}
+ current={name,topics:makeTopics(text),created:new Date().toISOString()};
+ $("resultTitle").textContent=name+" · Course outline";
+ $("topics").innerHTML=current.topics.map((t,i)=>`<div class="topic"><strong>${i+1}. ${escapeHtml(t.title)}</strong><p class="muted">${escapeHtml(t.detail)}</p></div>`).join("");
+ $("results").classList.remove("hidden");
+};
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderSaved(){let list=JSON.parse(localStorage.getItem("campuslearn-courses")||"[]");$("saved").innerHTML=list.length?list.map(c=>`<div class="topic"><strong>${escapeHtml(c.name)}</strong><small> · ${c.topics.length} topics</small></div>`).join(""):'<p class="muted">No courses saved yet.</p>';}
+$("save").onclick=()=>{if(!current)return;let list=JSON.parse(localStorage.getItem("campuslearn-courses")||"[]");list.unshift(current);localStorage.setItem("campuslearn-courses",JSON.stringify(list));renderSaved();alert("Course outline saved on this device.");};
+$("clear").onclick=()=>$("results").classList.add("hidden");
+renderSaved();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+</script></body></html>
