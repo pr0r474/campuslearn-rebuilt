@@ -1,53 +1,15 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171722"><link rel="manifest" href="manifest.webmanifest">
-<title>CampusLearn Rebuilt</title>
-<style>
-:root{--bg:#f5f5fa;--ink:#202033;--muted:#707087;--purple:#6257f5;--card:#fff}
-*{box-sizing:border-box}body{margin:0;font:16px system-ui,Arial;background:var(--bg);color:var(--ink)}
-header{background:#171722;color:white;padding:22px max(18px,calc((100% - 850px)/2))}
-header strong{font-size:20px}header p{margin:5px 0 0;color:#c7c5d9;font-size:13px}
-main{max-width:850px;margin:22px auto;padding:0 16px}.card{background:var(--card);padding:20px;border-radius:16px;margin:14px 0;box-shadow:0 2px 12px #1717220b}
-h2{font-size:18px;margin:0 0 12px}label{font-weight:600;font-size:14px;display:block;margin:12px 0 6px}
-input,textarea{width:100%;padding:12px;border:1px solid #d9d9e5;border-radius:10px;font:inherit;background:white}
-textarea{min-height:140px;resize:vertical}button{border:0;background:var(--purple);color:white;padding:12px 16px;border-radius:10px;font-weight:650;font-size:15px;margin-top:12px}
-button.secondary{background:#eeedff;color:#4339cf;margin-left:6px}.muted{color:var(--muted);font-size:13px}.topic{padding:12px;border:1px solid #e7e6f0;border-radius:10px;margin:8px 0}.topic small{color:var(--muted)}.hidden{display:none}
-</style></head>
-<body>
-<header><strong>🎓 CampusLearn</strong><p>Your personal learning space</p></header>
-<main>
-<section class="card"><h2>Create a course</h2>
-<p class="muted">Start with pasted lecture text. PDF upload and AI-powered course generation will be added in the next development stage.</p>
-<label for="courseName">Course name</label><input id="courseName" placeholder="e.g. ME 226">
-<label for="sourceText">Lecture notes or course material</label><textarea id="sourceText" placeholder="Paste your lecture notes here..."></textarea>
-<button id="generate">Generate course outline</button>
-</section>
-<section class="card hidden" id="results"><h2 id="resultTitle">Your course outline</h2><div id="topics"></div><button id="save">Save course on this device</button><button class="secondary" id="clear">Start over</button></section>
-<section class="card"><h2>Saved courses</h2><div id="saved"><p class="muted">No courses saved yet.</p></div></section>
-</main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171722"><link rel="manifest" href="manifest.webmanifest"><title>CampusLearn Rebuilt</title><style>
+:root{--bg:#f5f5fa;--ink:#202033;--muted:#707087;--purple:#6257f5}*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:var(--bg);color:var(--ink)}header{background:#171722;color:white;padding:22px max(18px,calc((100% - 850px)/2))}header p{margin:5px 0 0;color:#c7c5d9;font-size:13px}main{max-width:850px;margin:22px auto;padding:0 16px}.card{background:white;padding:20px;border-radius:16px;margin:14px 0;box-shadow:0 2px 12px #1717220b}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:16px 0 7px}label{font-weight:600;font-size:14px;display:block;margin:12px 0 6px}input,textarea{width:100%;padding:12px;border:1px solid #d9d9e5;border-radius:10px;font:inherit;background:white}textarea{min-height:135px}button{border:0;background:var(--purple);color:white;padding:12px 16px;border-radius:10px;font-weight:650;font-size:15px;margin-top:12px}.muted{color:var(--muted);font-size:13px}.topic{padding:13px;border:1px solid #e7e6f0;border-radius:10px;margin:9px 0}.hidden{display:none}.status{padding:10px;border-radius:9px;background:#f0efff;color:#4339cf;font-size:13px;margin-top:10px}.pill{display:inline-block;background:#eeedff;color:#4339cf;border-radius:20px;padding:4px 9px;font-size:12px;margin:3px}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script></head><body><header><strong>🎓 CampusLearn</strong><p>Your personal learning space</p></header><main>
+<section class="card"><h2>Create a course</h2><p class="muted">Upload a text-based lecture PDF or paste notes. This version extracts PDF text and creates a draft outline.</p><label>Course name</label><input id="courseName" placeholder="e.g. ME 226"><label>Upload lecture PDF</label><input id="pdfFile" type="file" accept="application/pdf"><div id="pdfStatus" class="status hidden"></div><label>Or paste lecture notes</label><textarea id="sourceText" placeholder="Paste lecture notes here..."></textarea><button id="generate">Generate course outline</button></section>
+<section class="card hidden" id="results"><h2 id="resultTitle">Your course outline</h2><p class="muted">Comprehensive learning followed by examination preparation.</p><div id="topics"></div><button id="save">Save course on this device</button></section>
+<section class="card"><h2>Saved courses</h2><div id="saved" class="muted">No courses saved yet.</div></section>
+<section class="card"><h2>Current limitations</h2><p class="muted">This is not yet AI-powered. It uses basic text processing to draft an outline. Scanned PDFs need OCR. Full AI lessons, generated CBT questions, accounts and cloud sync require a secure backend.</p></section></main>
 <script>
-const $=id=>document.getElementById(id);
-function makeTopics(text){
- const lines=text.split(/\n|[.!?]\s+/).map(s=>s.trim()).filter(s=>s.length>25);
- const unique=[...new Set(lines)].slice(0,12);
- if(unique.length<2){return ["Introduction and key concepts","Important definitions and principles","Applications and worked examples","Practice and revision"].map((x,i)=>({title:x,detail:"Study this section using your lecture material."}));}
- return unique.map((x,i)=>({title:`Topic ${i+1}: ${x.slice(0,85)}${x.length>85?"…":""}`,detail:x}));
-}
-let current=null;
-$("generate").onclick=()=>{
- const name=$("courseName").value.trim(), text=$("sourceText").value.trim();
- if(!name||!text){alert("Enter a course name and paste some lecture material first.");return;}
- current={name,topics:makeTopics(text),created:new Date().toISOString()};
- $("resultTitle").textContent=name+" · Course outline";
- $("topics").innerHTML=current.topics.map((t,i)=>`<div class="topic"><strong>${i+1}. ${escapeHtml(t.title)}</strong><p class="muted">${escapeHtml(t.detail)}</p></div>`).join("");
- $("results").classList.remove("hidden");
-};
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function renderSaved(){let list=JSON.parse(localStorage.getItem("campuslearn-courses")||"[]");$("saved").innerHTML=list.length?list.map(c=>`<div class="topic"><strong>${escapeHtml(c.name)}</strong><small> · ${c.topics.length} topics</small></div>`).join(""):'<p class="muted">No courses saved yet.</p>';}
-$("save").onclick=()=>{if(!current)return;let list=JSON.parse(localStorage.getItem("campuslearn-courses")||"[]");list.unshift(current);localStorage.setItem("campuslearn-courses",JSON.stringify(list));renderSaved();alert("Course outline saved on this device.");};
-$("clear").onclick=()=>$("results").classList.add("hidden");
-renderSaved();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+const $=id=>document.getElementById(id);if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";let current=null;
+$("pdfFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;$("pdfStatus").classList.remove("hidden");$("pdfStatus").textContent="Reading PDF…";try{if(!window.pdfjsLib)throw Error("PDF reader did not load. Check your internet connection.");let pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,parts=[];for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p),c=await page.getTextContent();parts.push(c.items.map(x=>x.str).join(" "));}$("sourceText").value=parts.join("\n\n");$("pdfStatus").textContent=`Read ${pdf.numPages} page(s). Extracted ${$("sourceText").value.length.toLocaleString()} characters.`;}catch(err){$("pdfStatus").textContent=err.message||"Could not read this PDF. It may be scanned or protected.";}}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("generate").onclick=()=>{let name=$("courseName").value.trim(),text=$("sourceText").value.trim();if(!name||!text){alert("Enter a course name and upload a readable PDF or paste notes.");return;}let parts=[...new Set(text.replace(/\r/g,"").split(/\n+|(?<=[.!?])\s+/).map(s=>s.trim()).filter(s=>s.length>35))].slice(0,15);if(parts.length<3)parts=["Foundations and key terminology","Core principles and explanations","Worked examples and applications","Review and examination practice"];current={name,topics:parts};$("resultTitle").textContent=name+" · Course outline";$("topics").innerHTML=parts.map((s,i)=>`<div class="topic"><span class="pill">Unit ${i+1}</span><strong>${esc(s.slice(0,100))}</strong><h3>Comprehensive study</h3><p class="muted">Explain the definitions, principles, reasoning and applications. Work through examples and summarise the key ideas in your own words.</p><h3>Examination preparation</h3><p class="muted">Practise recalling the main ideas without notes. Identify likely short-answer questions and create multiple-choice questions from key facts.</p></div>`).join("");$("results").classList.remove("hidden");$("results").scrollIntoView({behavior:"smooth"});};
+function render(){let a=JSON.parse(localStorage.getItem("cl-courses")||"[]");$("saved").innerHTML=a.length?a.map(c=>`<div class="topic"><strong>${esc(c.name)}</strong> · ${c.topics.length} topics</div>`).join(""):"No courses saved yet.";}
+$("save").onclick=()=>{if(!current)return;let a=JSON.parse(localStorage.getItem("cl-courses")||"[]");a.unshift(current);localStorage.setItem("cl-courses",JSON.stringify(a));render();alert("Saved on this device.");};render();if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script></body></html>

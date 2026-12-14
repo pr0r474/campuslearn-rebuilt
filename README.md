@@ -1,14 +1,3 @@
-# CampusLearn Rebuilt
+# CampusLearn Rebuilt v0.2
 
-A mobile-first personal study platform prototype.
-
-## Current features
-- Create a course outline from pasted lecture text.
-- Save course outlines locally in the browser.
-- Installable Progressive Web App foundation.
-
-## Current limitations
-This is an early frontend prototype. It does not yet upload or extract PDF files, connect to an AI model, or sync courses between devices. Those features require the next development stages and, for AI/cloud features, backend configuration.
-
-## Run locally
-Open `index.html` in a modern browser. For service-worker/PWA features, serve the folder over HTTPS or localhost.
+Adds text-based PDF upload and extraction with PDF.js, plus a draft outline organised for comprehensive study and exam preparation. This is still a prototype: outline generation is rule-based, not AI-powered. Scanned PDFs require OCR. AI lessons, generated CBT questions, accounts and cloud sync need a secure backend.
