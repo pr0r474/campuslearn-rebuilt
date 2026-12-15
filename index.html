@@ -65,14 +65,14 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #D97706;outli
 
 /* Engineering toolkit */
 .toolkit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.toolkit-tile{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.toolkit-tile h3{font-size:14px;margin:0 0 8px}.toolkit-tile p{font-size:11px;color:var(--muted);margin:0 0 10px}.calc-display{width:100%;font-size:23px!important;font-weight:750;text-align:right;min-height:54px}.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}.calc-keys button{border:1px solid var(--line);background:#fff;border-radius:9px;min-height:43px;font-weight:750;color:var(--navy)}.calc-keys button.operator{background:var(--soft);color:#A9540A}.calc-keys button.equals{background:var(--indigo);color:#fff}.tool-field{margin:9px 0}.tool-field label{margin:8px 0 5px}.tool-field input,.tool-field select,.tool-select{width:100%;padding:11px;border:1px solid #dce1eb;border-radius:10px;background:#fff;color:var(--navy)}.tool-result{padding:12px;border-radius:10px;background:var(--soft);color:#78400e;font-weight:700;font-size:13px;margin-top:10px;min-height:42px}.formula-list{display:grid;gap:9px}.formula-item{padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff}.formula-item b{font-size:13px;display:block}.formula-item code{display:block;color:#A9540A;font-size:14px;margin:5px 0}.formula-item small{color:var(--muted);font-size:11px}.voice-area{min-height:100px}.tool-note{font-size:11px;color:var(--muted);line-height:1.55;margin-top:10px}.tool-nav{background:#FFF0DF!important;color:#A9540A!important}
-@media(max-width:520px){.toolkit-grid{grid-template-columns:1fr}.calc-keys button{min-height:47px}.mobile-nav{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:520px){.toolkit-grid{grid-template-columns:1fr}.calc-keys button{min-height:47px}.mobile-nav{grid-template-columns:repeat(5,1fr)}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-mark" aria-label="PR-Learning logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 21 32 8l25 13-25 13L7 21Z" fill="#fff"/><path d="M17 24v8c0 8 30 8 30 0v-8" fill="none" stroke="#fff" stroke-width="3"/><path d="M31 31h9c8 0 8 13 0 13h-9V31Z" fill="#B85C00"/><path d="M8 49c9-7 17-7 24 0 7-7 15-7 24 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M32 48v8" stroke="#B85C00" stroke-width="3"/></svg></div><div class="brand-name">PR-<span>Learning</span><small>LEARN SMARTER. ACHIEVE MORE.</small></div></div><div class="top-tag">Your personal learning space</div></header>
 <div class="shell">
-<aside class="sidebar"><div class="nav-caption">YOUR WORKSPACE</div><nav class="nav"><button class="active" data-view="home"><span>⌂</span>Overview</button><button data-view="courses"><span>▤</span>My courses</button><button data-view="create"><span>＋</span>Create a course</button><button data-view="engineeringToolkit"><span>∑</span>Engineering toolkit</button></nav><div class="side-tip"><b>Learn smarter, one topic at a time.</b>Bring your lecture materials together and build a clear study outline.</div></aside>
+<aside class="sidebar"><div class="nav-caption">YOUR WORKSPACE</div><nav class="nav"><button class="active" data-view="home"><span>⌂</span>Overview</button><button data-view="courses"><span>▤</span>My courses</button><button data-view="create"><span>＋</span>Create a course</button><button data-view="academicCentre"><span>▦</span>Academic Centre</button><button data-view="engineeringToolkit"><span>∑</span>Engineering toolkit</button></nav><div class="side-tip"><b>Learn smarter, one topic at a time.</b>Bring your lecture materials together and build a clear study outline.</div></aside>
 <main>
 <section class="view active" id="home">
 <div class="welcome"><div><div class="eyebrow">YOUR LEARNING SPACE</div><h1>Welcome to PR-Learning</h1><p>Make every study session count.</p></div><div class="date" id="today"></div></div>
@@ -94,6 +94,20 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #D97706;outli
 <div class="panel hidden" id="results"><div class="panel-head"><div><h2 id="resultTitle">Your course outline</h2><p class="sub">Review the draft topics before saving.</p></div></div><div id="topics"></div><button class="primary" id="save">Save course on this device</button></div>
 <div class="notice">Your materials are processed in this browser. This version does not send documents to an AI service or upload them to a cloud account.</div></section>
 
+<section class="view" id="academicCentre">
+<div class="welcome"><div><div class="eyebrow">UNIVERSITY LEARNING ECOSYSTEM</div><h1>Academic Centre</h1><p>Organise learning from faculty down to individual lessons.</p></div></div>
+<div class="panel"><div class="panel-head"><div><h2>Create an academic learning path</h2><p class="sub">Add a faculty, department, course, unit and lesson. Your entries are saved in this browser.</p></div></div>
+<div class="tool-field"><label for="acFaculty">Faculty / School</label><input id="acFaculty" type="text" placeholder="e.g. Faculty of Engineering"></div>
+<div class="tool-field"><label for="acDepartment">Department</label><input id="acDepartment" type="text" placeholder="e.g. Electrical and Electronics Engineering"></div>
+<div class="tool-field"><label for="acCourse">Course code and title</label><input id="acCourse" type="text" placeholder="e.g. EE 211 — Circuit Theory"></div>
+<div class="tool-field"><label for="acUnit">Unit / Module</label><input id="acUnit" type="text" placeholder="e.g. Unit 1 — DC Circuit Fundamentals"></div>
+<div class="tool-field"><label for="acLesson">Lesson title</label><input id="acLesson" type="text" placeholder="e.g. Ohm's Law"></div>
+<div class="tool-field"><label for="acContent">Lesson notes / learning objectives</label><textarea id="acContent" placeholder="Add the lesson explanation, objectives, key definitions or formulas..." style="min-height:110px"></textarea></div>
+<button class="primary" id="acSave">＋ Save lesson to Academic Centre</button><div class="tool-note" id="acStatus" role="status">This is the first local version. Lessons are stored on this device only.</div>
+</div>
+<div class="panel"><div class="panel-head"><div><h2>Your academic library</h2><p class="sub">Browse your saved learning paths.</p></div><span class="count" id="acCount">0 lessons</span></div><div id="acLibrary" class="course-list"><div class="empty">No academic lessons yet. Create your first learning path above.</div></div></div>
+<div class="notice">This first milestone provides the academic hierarchy and lesson storage. AI lesson generation, cloud sync, assessments and automatic course catalogues will be added in later stages.</div>
+</section>
 <section class="view" id="engineeringToolkit">
 <div class="welcome"><div><div class="eyebrow">MATHEMATICS · PHYSICS · ENGINEERING</div><h1>Engineering toolkit</h1><p>Free study tools for calculations, formulas and spoken questions.</p></div></div>
 <div class="panel"><div class="panel-head"><div><h2>Scientific calculator</h2><p class="sub">Supports brackets, powers, roots, logarithms and trigonometry.</p></div></div>
@@ -131,7 +145,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #D97706;outli
 </section>
 <div class="footer">PR-Learning · Learn Smarter. Achieve More.</div>
 </main></div>
-<nav class="mobile-nav" aria-label="Main navigation"><button class="active" data-view="home"><span>⌂</span>Home</button><button data-view="courses"><span>▤</span>Courses</button><button data-view="create"><span>＋</span>Create</button><button data-view="engineeringToolkit"><span>∑</span>Tools</button></nav>
+<nav class="mobile-nav" aria-label="Main navigation"><button class="active" data-view="home"><span>⌂</span>Home</button><button data-view="academicCentre"><span>▦</span>Academy</button><button data-view="courses"><span>▤</span>Courses</button><button data-view="create"><span>＋</span>Create</button><button data-view="engineeringToolkit"><span>∑</span>Tools</button></nav>
 <script>
 const $=id=>document.getElementById(id);
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -204,6 +218,32 @@ let speechRecognition=null;
 $("voiceStart").addEventListener("click",()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("voiceStatus").textContent="This browser does not support built-in speech recognition. Try an up-to-date browser that supports microphone dictation.";return;}try{speechRecognition=new SR();speechRecognition.lang=navigator.language||"en-US";speechRecognition.continuous=true;speechRecognition.interimResults=true;speechRecognition.onresult=e=>{let finalText="",interim="";for(let i=e.resultIndex;i<e.results.length;i++){const part=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=part+" ";else interim+=part;}if(finalText)$("voiceTranscript").value+=finalText;$("voiceStatus").textContent=interim?"Listening: "+interim:"Speech added to the text box.";};speechRecognition.onerror=e=>$("voiceStatus").textContent="Voice input error: "+e.error+". Check microphone permission and try again.";speechRecognition.onend=()=>{$("voiceStart").disabled=false;$("voiceStop").disabled=true;};speechRecognition.start();$("voiceStart").disabled=true;$("voiceStop").disabled=false;$("voiceStatus").textContent="Listening… Speak clearly."; }catch(err){$("voiceStatus").textContent="Could not start microphone: "+err.message;}});
 $("voiceStop").addEventListener("click",()=>{if(speechRecognition)speechRecognition.stop();$("voiceStart").disabled=false;$("voiceStop").disabled=true;$("voiceStatus").textContent="Voice capture stopped. You can edit the transcript above.";});
 $("voiceClear").addEventListener("click",()=>{$("voiceTranscript").value="";$("voiceStatus").textContent="Transcript cleared.";});
+
+// Academic Centre: structured faculty > department > course > unit > lesson records.
+function getAcademicLessons(){try{return JSON.parse(localStorage.getItem("pr-academic-lessons")||"[]")}catch(e){return [];}}
+function renderAcademicLibrary(){
+ const items=getAcademicLessons();
+ $("acCount").textContent=items.length+" lesson"+(items.length===1?"":"s");
+ if(!items.length){$("acLibrary").innerHTML='<div class="empty"><b>Your academic library is ready</b>Create your first learning path above.</div>';return;}
+ const groups={};
+ items.forEach(item=>{const key=[item.faculty,item.department,item.course,item.unit].join("|||");(groups[key]||(groups[key]=[])).push(item);});
+ $("acLibrary").innerHTML=Object.values(groups).map(group=>{
+  const first=group[0];
+  return '<article class="topic"><span class="pill">'+esc(first.faculty)+'</span><h3>'+esc(first.department)+'</h3><p><b>'+esc(first.course)+'</b></p><p>'+esc(first.unit)+'</p>'+group.map(lesson=>'<div class="detail-topic"><h3>'+esc(lesson.lesson)+'</h3><p>'+esc(lesson.content||"No lesson notes added yet.").replace(/\n/g,"<br>")+'</p><small class="hint">Saved '+esc(lesson.savedAt)+'</small></div>').join("")+'</article>';
+ }).join("");
+}
+$("acSave").addEventListener("click",()=>{
+ const fields=["acFaculty","acDepartment","acCourse","acUnit","acLesson"],values=fields.map(id=>$(id).value.trim()),content=$("acContent").value.trim();
+ if(values.some(v=>!v)){ $("acStatus").textContent="Please complete the faculty, department, course, unit and lesson title.";return;}
+ const items=getAcademicLessons();
+ items.unshift({faculty:values[0],department:values[1],course:values[2],unit:values[3],lesson:values[4],content,savedAt:new Date().toLocaleDateString()});
+ try{localStorage.setItem("pr-academic-lessons",JSON.stringify(items));}
+ catch(e){$("acStatus").textContent="Could not save. Your device storage may be full.";return;}
+ fields.forEach(id=>$(id).value="");$("acContent").value="";
+ $("acStatus").textContent="Lesson saved successfully on this device.";
+ renderAcademicLibrary();
+});
+renderAcademicLibrary();
 
 render();
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
