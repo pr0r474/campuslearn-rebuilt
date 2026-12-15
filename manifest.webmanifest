@@ -1,1 +1,11 @@
-{"name":"CampusLearn Rebuilt","short_name":"CampusLearn","start_url":"./","display":"standalone","background_color":"#f5f5fa","theme_color":"#171722","icons":[]}
+{
+  "name": "PR-Learning",
+  "short_name": "PR-Learning",
+  "description": "Learn Smarter. Achieve More. Your personal learning space.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F8FC",
+  "theme_color": "#20243A",
+  "icons": []
+}
