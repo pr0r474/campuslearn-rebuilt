@@ -36,3 +36,5 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+
+# Fresh deployment run after clearing the duplicate-artifact failure.
