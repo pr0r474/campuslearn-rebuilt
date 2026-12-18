@@ -1,0 +1,126 @@
+body{overflow-x:hidden}
+.topbar{min-height:68px;padding-top:10px;padding-bottom:10px}
+.brand{gap:9px;font-size:19px}
+.brand-mark{width:39px;height:39px;border-radius:12px}
+.brand-mark svg{width:35px;height:35px}
+.header-actions{display:flex;align-items:center;gap:10px}
+.icon-button,.profile-button{height:44px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;border-radius:13px}
+.icon-button{width:44px;display:grid;place-items:center;position:relative}
+.icon-button svg{width:21px;height:21px}
+.notification-dot{position:absolute;width:7px;height:7px;top:9px;right:9px;border-radius:50%;background:#F28C28}
+.profile-button{display:flex;align-items:center;gap:9px;padding:4px 11px 4px 5px;text-align:left}
+.profile-avatar{width:33px;height:33px;border-radius:10px;background:#F28C28;color:#20243A;display:grid;place-items:center;font-weight:850}
+.profile-copy b,.profile-copy small{display:block;line-height:1.25}
+.profile-copy b{font-size:12px}
+.profile-copy small{font-size:10px;color:#d5d8e3;margin-top:3px}
+.dashboard-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px 16px;min-height:156px;padding:22px 24px;border-radius:19px;background:linear-gradient(112deg,#20243A 0%,#29314B 72%,#53351F 100%);color:#fff;overflow:hidden;margin:2px 0 23px}
+.dashboard-hero:after{content:"";position:absolute;width:210px;height:210px;right:18%;top:-145px;border:1px solid rgba(242,140,40,.28);border-radius:50%;box-shadow:0 0 0 24px rgba(242,140,40,.06),0 0 0 50px rgba(242,140,40,.04);pointer-events:none}
+.dashboard-hero>div{position:relative;z-index:1}
+.dashboard-hero .eyebrow{color:#F7A44D}
+.dashboard-hero h1{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.7px;margin:6px 0}
+.dashboard-hero p{margin:0;color:#e0e2e8;font-size:13px}
+.hero-actions{display:flex;align-items:center;gap:9px;grid-column:1}
+.hero-actions .primary{min-height:44px;background:#F28C28;color:#20243A}
+.hero-actions .primary:hover{background:#ffad59}
+.hero-secondary{min-height:44px;border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:9px 13px;background:transparent;color:#fff;font-size:13px;font-weight:750}
+.hero-date{grid-column:2;grid-row:1/3;align-self:start}
+.hero-date .date{margin:0;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.09);color:#f3f4f7;font-size:11px}
+.dashboard-quick{margin-bottom:20px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin:0 0 10px}
+.section-heading h2{font-size:19px;line-height:1.25;margin:3px 0 0;letter-spacing:-.3px}
+.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quick{min-width:0;min-height:76px;padding:12px;border-radius:14px;gap:10px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.quick:hover{transform:translateY(-1px);border-color:#e6a35e;background:#fff;box-shadow:0 7px 18px rgba(32,36,58,.07)}
+.quick-icon{width:38px;height:38px;border-radius:12px;flex:none}
+.quick b{font-size:12px;line-height:1.35}
+.quick small{font-size:10px;line-height:1.35}
+.quick-arrow{margin-left:auto;color:#9D4F08;font-size:21px;line-height:1}
+.dashboard-lower{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:14px}
+.dashboard-lower .panel{min-width:0;margin-bottom:14px;padding:17px}
+.panel-head{margin-bottom:13px}
+.panel-head .eyebrow{margin-bottom:3px}
+.panel-head h2{font-size:16px}
+.text-button{border:0;padding:7px 3px;background:transparent;color:#914706;font-size:12px;font-weight:750;white-space:nowrap}
+.progress-summary{display:flex;align-items:center;gap:13px}
+.progress-ring{--progress:0%;width:62px;height:62px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#D97706 var(--progress),#f0e5d9 var(--progress));position:relative}
+.progress-ring:before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+.progress-ring span{position:relative;font-size:14px;font-weight:850;color:#20243A}
+.progress-copy{min-width:0;flex:1}
+.progress-copy strong{display:block;font-size:12px;line-height:1.4}
+.progress-copy small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.progress-copy .progress-track{height:6px;margin-top:8px}
+.progress-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.progress-metrics>div{display:flex;align-items:baseline;gap:6px;min-width:0}
+.progress-metrics strong{font-size:17px;line-height:1}
+.progress-metrics span{font-size:10px;color:var(--muted)}
+.course-list{gap:9px}
+.course-card{min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.course-card-head{display:flex;align-items:start;justify-content:space-between;gap:8px}
+.course-title{min-width:0;max-width:100%;border:0;background:transparent;padding:0;color:var(--navy);font-size:13px;line-height:1.4;font-weight:800;text-align:left;overflow-wrap:anywhere}
+.course-topic-count{flex:none;padding:4px 7px;border-radius:20px;background:#FFF0DF;color:#914706;font-size:9px;font-weight:750;white-space:nowrap}
+.course-progress-label{display:flex;justify-content:space-between;gap:8px;margin:9px 0 5px;color:var(--muted);font-size:10px}
+.course-progress-label strong{color:#596176;font-size:10px}
+.course-progress-track{height:5px;background:#efe9e2;border-radius:20px;overflow:hidden}
+.course-progress-track span{height:100%;display:block;border-radius:inherit;background:#D97706}
+.course-card .secondary{min-height:38px;margin-top:10px;padding:7px 11px;font-size:11px}
+.course-card .primary{min-height:38px;margin-top:10px;padding:7px 11px;font-size:11px}
+.dashboard-empty{border:1px dashed #e6d9cc;border-radius:12px;padding:15px;text-align:center;color:var(--muted);font-size:11px}
+.dashboard-empty b{display:block;margin-bottom:4px;color:var(--navy);font-size:12px}
+.dashboard-empty button{margin-top:9px;min-height:38px}
+.notice{font-size:10px;line-height:1.5;margin:2px 0 10px}
+#learningPulse .course-card{padding:14px}
+#learningPulse .course-title{font-size:14px}
+#learningPulse .course-card .primary{min-height:40px}
+.nav button[data-view="learningPulse"] span{color:#B85C00}
+.footer{padding-bottom:10px}
+button{touch-action:manipulation}
+@media(max-width:900px){
+ .dashboard-lower{grid-template-columns:1fr}
+ .dashboard-lower .panel{margin-bottom:0}
+}
+@media(max-width:740px){
+ .topbar{padding:9px 13px;min-height:60px}
+ .brand{font-size:17px;gap:8px}
+ .brand-mark{width:36px;height:36px}
+ .brand-mark svg{width:33px;height:33px}
+ .header-actions{gap:7px}
+ .icon-button{width:42px;height:42px}
+ .profile-button{height:42px;padding-right:8px}
+ .profile-avatar{width:31px;height:31px}
+ .profile-copy small{display:none}
+ .shell{padding:15px 13px calc(105px + env(safe-area-inset-bottom))}
+ .dashboard-hero{min-height:144px;padding:18px;border-radius:17px;margin:0 0 18px;gap:9px}
+ .dashboard-hero h1{font-size:25px}
+ .dashboard-hero p{max-width:280px;font-size:12px}
+ .hero-actions{gap:7px}
+ .hero-actions .primary,.hero-secondary{min-height:44px;padding:9px 11px;font-size:12px}
+ .hero-date .date{font-size:10px;padding:6px 9px}
+ .dashboard-quick{margin-bottom:15px}
+ .section-heading h2{font-size:17px}
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .quick{min-height:76px;padding:10px;gap:8px}
+ .quick-icon{width:34px;height:34px;font-size:17px}
+ .quick b{font-size:11px}
+ .quick small{font-size:9px}
+ .quick-arrow{font-size:18px}
+ .dashboard-lower{gap:10px}
+ .dashboard-lower .panel{padding:14px}
+ .progress-metrics{margin-top:11px;padding-top:10px}
+ .progress-metrics strong{font-size:16px}
+ .mobile-nav{grid-template-columns:repeat(4,minmax(0,1fr));padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
+ .mobile-nav button{min-width:0;min-height:48px;padding:4px 2px;font-size:9px;line-height:1.25}
+ .mobile-nav button span{font-size:18px;margin-bottom:1px}
+ .footer{padding-bottom:6px}
+}
+@media(max-width:390px){
+ .dashboard-hero{padding:16px}
+ .dashboard-hero h1{font-size:23px}
+ .hero-actions .primary,.hero-secondary{padding:8px 9px;font-size:11px}
+ .hero-date .date{font-size:9px;padding:5px 7px}
+ .quick{gap:7px;padding:9px}
+ .quick-arrow{display:none}
+}
+@media(min-width:741px){
+ .dashboard-hero{grid-template-columns:minmax(0,1fr) auto}
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
